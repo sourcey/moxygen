@@ -47,13 +47,52 @@ Modern qualified member.
 `static`
 
 ```cpp
-static Utility create()
+static Utility create(int flags)
 ```
 
 Defined in src/member_kinds.h:8
 
 Creates a utility instance.
 
+#### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `flags` | `int` | Use READ \| WRITE to enable both. |
+
+#### Return Values
+
+| Value | Description |
+|-------|-------------|
+| `Combined` | Returns `READ \| WRITE` when both are set. |
+
+#### Exceptions
+
+| Exception | Description |
+|-----------|-------------|
+| `InvalidFlags` | Thrown for READ \| WRITE if the combination is unsupported. |
+
+## Public Types
+
+| Name | Description |
+|------|-------------|
+| [`Mode`](#mode)  |  |
+
+---
+
+{#mode}
+
+### Mode
+
+```cpp
+enum Mode
+```
+
+Defined in src/member_kinds.h:7
+
+| Value | Description |
+|-------|-------------|
+| `ReadWrite` | Use `READ \| WRITE` together. |
 ## Private Attributes
 
 | Return | Name | Description |

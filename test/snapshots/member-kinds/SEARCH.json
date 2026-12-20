@@ -22,6 +22,28 @@
     "qualifiedName": "demo::Utility::create"
   },
   {
+    "title": "Mode",
+    "content": "demo::Utility::Mode - Utility - enum Mode",
+    "anchor": "mode",
+    "category": "Enums",
+    "symbolKind": "enum",
+    "owner": "demo::Utility",
+    "ownerKind": "class",
+    "namespace": "demo",
+    "qualifiedName": "demo::Utility::Mode"
+  },
+  {
+    "title": "ReadWrite",
+    "content": "demo::Utility::Mode::ReadWrite - Utility - Mode - Use `READ | WRITE` together.",
+    "anchor": "mode",
+    "category": "Enum Values",
+    "symbolKind": "enumvalue",
+    "owner": "demo::Utility::Mode",
+    "ownerKind": "enum",
+    "namespace": "demo",
+    "qualifiedName": "demo::Utility::Mode::ReadWrite"
+  },
+  {
     "title": "secret",
     "content": "demo::Utility::secret - Utility - int demo::Utility::secret - Private instance state.",
     "anchor": "secret",

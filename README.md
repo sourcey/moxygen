@@ -57,9 +57,13 @@ Options:
                          when Doxygen group XML is sparse
   -f, --frontmatter      prepend YAML frontmatter to output files
   -L, --logfile [file]   output log messages to file (default: moxygen.log)
+  -Z, --max-heading-level <level>
+                         cap generated headings at levels 1–6 (default 6)
   -q, --quiet            quiet mode
   -h, --help             display help
 ```
+
+Use `--max-heading-level 3` for readers that support only three heading levels. The library option is `maxHeadingLevel: 3`. Deeper headings keep their titles at the selected level.
 
 ## Grouping Modes
 

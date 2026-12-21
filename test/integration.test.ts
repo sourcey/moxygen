@@ -45,6 +45,23 @@ beforeAll(async () => {
 });
 
 describe('integration', () => {
+  it('caps generated headings without changing their text or subsequent runs', async () => {
+    const render = async (maxHeadingLevel?: number) => (await generate({
+      directory: exampleXmlDir,
+      quiet: true,
+      ...(maxHeadingLevel === undefined ? {} : { maxHeadingLevel }),
+    })).map(page => page.markdown).join('\n');
+    const original = await render();
+    expect(original).toMatch(/^### /m);
+    expect(await render(2)).toEqual(original.replace(/^#{3,} /gm, '## '));
+    expect(await render()).toEqual(original);
+  });
+
+  it.each([0, -1, 7, 2.5, NaN])('rejects an invalid heading level %s', async maxHeadingLevel => {
+    await expect(generate({ directory: exampleXmlDir, maxHeadingLevel, quiet: true }))
+      .rejects.toThrow(/integer between 1 and 6/);
+  });
+
   it('generates grouped output from example XML', async () => {
     const expectedFiles = [
       'api-bicycle.md',

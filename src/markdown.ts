@@ -1,3 +1,7 @@
+export function headingMarker(level: number, maximum = 6): string {
+  return '#'.repeat(Math.min(Math.max(level, 1), maximum));
+}
+
 export function refLink(text: string, refid: string): string {
   return link(text, `{#ref ${refid} #}`);
 }

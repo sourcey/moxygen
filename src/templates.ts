@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import Handlebars from 'handlebars';
 import { getAnchor, cleanId, stripMarkdownLinks } from './helpers.js';
 import type { AnchorMap } from './helpers.js';
+import { headingMarker } from './markdown.js';
 import { log } from './logger.js';
 import { formatTemplateParams, renderSignature } from './signature.js';
 import { sectionHasReturnColumn } from './vocabulary.js';
@@ -43,8 +44,7 @@ function typeCell(type: string): string {
 function headingLevel(relativeLevel: unknown, context: RenderContext): number {
   const relative = Number(relativeLevel);
   const base = Number.isFinite(context.headingBase) ? context.headingBase : 1;
-  const level = base + (Number.isFinite(relative) ? relative : 1) - 1;
-  return Math.min(Math.max(level, 1), 6);
+  return base + (Number.isFinite(relative) ? relative : 1) - 1;
 }
 
 /**
@@ -66,7 +66,7 @@ export function recordAnchors(recorder: ((refid: string, anchor: string) => void
 /**
  * Register Handlebars helpers for template rendering.
  */
-export function registerHelpers(options: Pick<MoxygenOptions, 'anchors' | 'htmlAnchors' | 'sourceUrl'>): void {
+export function registerHelpers(options: Pick<MoxygenOptions, 'anchors' | 'htmlAnchors' | 'sourceUrl'> & Partial<Pick<MoxygenOptions, 'maxHeadingLevel'>>): void {
   const encodePath = (value: string): string =>
     value.split('/').map((part) => encodeURIComponent(part)).join('/');
 
@@ -171,7 +171,7 @@ export function registerHelpers(options: Pick<MoxygenOptions, 'anchors' | 'htmlA
 
   Handlebars.registerHelper('headingMarker', (relativeLevel: unknown, helperOptions: Handlebars.HelperOptions) => {
     const context = (helperOptions.data?.renderContext ?? DEFAULT_RENDER_CONTEXT) as RenderContext;
-    return '#'.repeat(headingLevel(relativeLevel, context));
+    return headingMarker(headingLevel(relativeLevel, context), options.maxHeadingLevel);
   });
 
   Handlebars.registerHelper('eq', (a: unknown, b: unknown) => a === b);

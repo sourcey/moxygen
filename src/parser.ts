@@ -102,10 +102,14 @@ function endLine(text: string): string {
   return text.endsWith('\n') ? text : `${text}\n`;
 }
 
+function headingMarker(level: number): string {
+  return md.headingMarker(level, parserOptions?.maxHeadingLevel);
+}
+
 function headingLevel(context: XmlElement[]): number {
   const parent = context[context.length - 1];
   const match = parent?.['#name']?.match(/^sect([1-6])$/);
-  return match ? Math.min(Number(match[1]) + 1, 6) : 2;
+  return match ? Number(match[1]) + 1 : 2;
 }
 
 function parameterListTitle(kind: string | undefined): string {
@@ -174,7 +178,7 @@ function toMarkdown(element: unknown, context: XmlElement[] = [], options: Markd
     }
     case 'parameterlist':
       if (options.skipParameterLists) return '';
-      s = `\n#### ${parameterListTitle(el.$?.kind)}\n`;
+      s = `\n${headingMarker(4)} ${parameterListTitle(el.$?.kind)}\n`;
       break;
     case 'parameteritem':
       s = '* ';
@@ -211,7 +215,7 @@ function toMarkdown(element: unknown, context: XmlElement[] = [], options: Markd
       s = ' ';
       break;
     case 'heading':
-      s = '## ';
+      s = `${headingMarker(2)} `;
       break;
     case 'xrefsect':
       s += '\n> ';
@@ -224,17 +228,17 @@ function toMarkdown(element: unknown, context: XmlElement[] = [], options: Markd
         // known: GitHub alerts have to prefix every line of it.
         s = '';
       } else if (kind === 'return') {
-        s = '\n#### Returns\n';
+        s = `\n${headingMarker(4)} Returns\n`;
       } else if (kind === 'see') {
         s = '**See also**: ';
       } else if (kind === 'since') {
         s = '**Since**: ';
       } else if (kind === 'pre') {
-        s = '\n#### Preconditions\n';
+        s = `\n${headingMarker(4)} Preconditions\n`;
       } else if (kind === 'post') {
-        s = '\n#### Postconditions\n';
+        s = `\n${headingMarker(4)} Postconditions\n`;
       } else if (kind === 'invariant') {
-        s = '\n#### Invariants\n';
+        s = `\n${headingMarker(4)} Invariants\n`;
       } else if (kind === 'author') {
         s = '**Author**: ';
       } else if (kind === 'copyright') {
@@ -242,7 +246,7 @@ function toMarkdown(element: unknown, context: XmlElement[] = [], options: Markd
       } else if (kind === 'par') {
         const title = el.$$?.find((child) => child['#name'] === 'title');
         const titleText = title ? trim(toMarkdown(title.$$, context, options)) || trim(title._ ?? '') : '';
-        s = titleText ? `\n#### ${titleText}\n` : '\n#### Notes\n';
+        s = titleText ? `\n${headingMarker(4)} ${titleText}\n` : `\n${headingMarker(4)} Notes\n`;
       } else {
         log.warn(`simplesect kind '${kind}' not supported`);
       }
@@ -280,7 +284,7 @@ function toMarkdown(element: unknown, context: XmlElement[] = [], options: Markd
       if (currentContextName(context) === 'simplesect') {
         return '';
       }
-      const level = '#'.repeat(headingLevel(context));
+      const level = headingMarker(headingLevel(context));
       const title = trim(el.$$ ? toMarkdown(el.$$, context, options) : (el._ ?? ''));
       return `\n${level} ${title}\n`;
     }

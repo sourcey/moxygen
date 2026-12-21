@@ -210,21 +210,17 @@ export function filterNoise(members: Member[]): Member[] {
  * Group filtered members by their section kind for structured output.
  */
 export function groupMembersBySection(compound: Compound): SectionGroup[] {
-  const groups: Record<string, Member[]> = {};
-  const order: string[] = [];
-
+  const groups = new Map<string, SectionGroup>();
   for (const member of compound.filtered.members) {
-    const key = member.section || 'func';
-    if (!groups[key]) {
-      groups[key] = [];
-      order.push(key);
+    const section = member.section || 'func';
+    const key = member.sectionHeader ? `${section}:${member.sectionHeader}` : section;
+    let group = groups.get(key);
+    if (!group) {
+      const label = member.sectionHeader?.replace(/</g, '&lt;') || sectionLabel(section);
+      group = { section, label, members: [] };
+      groups.set(key, group);
     }
-    groups[key].push(member);
+    group.members.push(member);
   }
-
-  return order.map((section) => ({
-    section,
-    label: sectionLabel(section),
-    members: groups[section],
-  }));
+  return [...groups.values()];
 }

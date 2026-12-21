@@ -1,5 +1,49 @@
 [
   {
+    "title": "sendChunk",
+    "content": "demo::Utility::sendChunk - Utility - void sendChunk() - Call sendChunk.",
+    "anchor": "sendchunk",
+    "category": "Functions",
+    "symbolKind": "function",
+    "owner": "demo::Utility",
+    "ownerKind": "class",
+    "namespace": "demo",
+    "qualifiedName": "demo::Utility::sendChunk"
+  },
+  {
+    "title": "finishUpload",
+    "content": "demo::Utility::finishUpload - Utility - void finishUpload() - Call finishUpload.",
+    "anchor": "finishupload",
+    "category": "Functions",
+    "symbolKind": "function",
+    "owner": "demo::Utility",
+    "ownerKind": "class",
+    "namespace": "demo",
+    "qualifiedName": "demo::Utility::finishUpload"
+  },
+  {
+    "title": "fetchChunk",
+    "content": "demo::Utility::fetchChunk - Utility - void fetchChunk() - Call fetchChunk.",
+    "anchor": "fetchchunk",
+    "category": "Functions",
+    "symbolKind": "function",
+    "owner": "demo::Utility",
+    "ownerKind": "class",
+    "namespace": "demo",
+    "qualifiedName": "demo::Utility::fetchChunk"
+  },
+  {
+    "title": "cancelJob",
+    "content": "demo::Utility::cancelJob - Utility - void cancelJob() - Call cancelJob.",
+    "anchor": "canceljob",
+    "category": "Functions",
+    "symbolKind": "function",
+    "owner": "demo::Utility",
+    "ownerKind": "class",
+    "namespace": "demo",
+    "qualifiedName": "demo::Utility::cancelJob"
+  },
+  {
     "title": "modern",
     "content": "demo::Utility::modern - Utility - auto demo::Utility::modern - Modern qualified member.",
     "anchor": "modern",

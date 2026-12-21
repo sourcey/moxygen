@@ -10,6 +10,73 @@ Defined in src/member_kinds.h:5
 
 Utility type with static and private members.
 
+## Upload operations
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `void` | [`sendChunk`](#sendchunk)  | Call sendChunk. |
+| `void` | [`finishUpload`](#finishupload)  | Call finishUpload. |
+
+---
+
+{#sendchunk}
+
+### sendChunk
+
+```cpp
+void sendChunk()
+```
+
+Call sendChunk.
+
+---
+
+{#finishupload}
+
+### finishUpload
+
+```cpp
+void finishUpload()
+```
+
+Call finishUpload.
+
+## Download & inspect
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `void` | [`fetchChunk`](#fetchchunk)  | Call fetchChunk. |
+
+---
+
+{#fetchchunk}
+
+### fetchChunk
+
+```cpp
+void fetchChunk()
+```
+
+Call fetchChunk.
+
+## Members
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `void` | [`cancelJob`](#canceljob)  | Call cancelJob. |
+
+---
+
+{#canceljob}
+
+### cancelJob
+
+```cpp
+void cancelJob()
+```
+
+Call cancelJob.
+
 ## Public Methods
 
 | Return | Name | Description |

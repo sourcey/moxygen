@@ -86,6 +86,38 @@
         <location file="src/member_kinds.h" line="11" column="8"/>
       </memberdef>
     </sectiondef>
+    <sectiondef kind="user-defined">
+      <header>Upload operations</header>
+      <memberdef kind="function" id="classdemo_1_1Utility_1sendChunk" prot="public" static="no">
+        <type>void</type>
+        <name>sendChunk</name>
+        <argsstring>()</argsstring>
+        <briefdescription><para>Call sendChunk.</para></briefdescription>
+      </memberdef>
+      <memberdef kind="function" id="classdemo_1_1Utility_1finishUpload" prot="public" static="no">
+        <type>void</type>
+        <name>finishUpload</name>
+        <argsstring>()</argsstring>
+        <briefdescription><para>Call finishUpload.</para></briefdescription>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="user-defined">
+      <header>Download &amp; inspect</header>
+      <memberdef kind="function" id="classdemo_1_1Utility_1fetchChunk" prot="public" static="no">
+        <type>void</type>
+        <name>fetchChunk</name>
+        <argsstring>()</argsstring>
+        <briefdescription><para>Call fetchChunk.</para></briefdescription>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="user-defined">
+      <memberdef kind="function" id="classdemo_1_1Utility_1cancelJob" prot="public" static="no">
+        <type>void</type>
+        <name>cancelJob</name>
+        <argsstring>()</argsstring>
+        <briefdescription><para>Call cancelJob.</para></briefdescription>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classdemo_1_1Utility_1secret" prot="private" static="no" mutable="no">
         <type>int</type>

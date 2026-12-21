@@ -86,6 +86,8 @@ export interface Member {
   kind: string;
   parent: Compound;
   section: string;
+  /** The heading of a Doxygen member group, independent of its section kind. */
+  sectionHeader?: string;
   prot: string;
   static: string;
   virtual: string;

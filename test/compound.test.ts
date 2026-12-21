@@ -7,6 +7,7 @@ import {
   filterChildren,
   filterCollection,
   filterNoise,
+  groupMembersBySection,
 } from '../src/compound.js';
 import type { Compound, Member } from '../src/types.js';
 
@@ -132,6 +133,19 @@ describe('compound', () => {
       expect(groups).toHaveLength(1);
       expect(groups[0].name).toBe('mygroup');
     });
+  });
+
+  it('keeps member group names separate from filter keys and escapes markup', () => {
+    const cls = createCompound();
+    const named = { ...makeMember('load', 'user-defined'), sectionHeader: 'Load <T>' };
+    const ordinary = makeMember('save', 'public-func');
+    cls.members.push(named, ordinary);
+    filterChildren(cls, { members: ['public-func'], compounds: [] });
+    expect(cls.filtered.members).toEqual([ordinary]);
+    filterChildren(cls, { members: ['user-defined'], compounds: [] });
+    expect(groupMembersBySection(cls)).toEqual([
+      { section: 'user-defined', label: 'Load &lt;T>', members: [named] },
+    ]);
   });
 
   describe('filterCollection', () => {

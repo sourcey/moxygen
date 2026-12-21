@@ -6,6 +6,10 @@
     <member refid="classdemo_1_1Utility_1create" kind="function"><name>create</name></member>
     <member refid="classdemo_1_1Utility_1modern" kind="function"><name>modern</name></member>
     <member refid="classdemo_1_1Utility_1hidden" kind="function"><name>hidden</name></member>
+    <member refid="classdemo_1_1Utility_1sendChunk" kind="function"><name>sendChunk</name></member>
+    <member refid="classdemo_1_1Utility_1finishUpload" kind="function"><name>finishUpload</name></member>
+    <member refid="classdemo_1_1Utility_1fetchChunk" kind="function"><name>fetchChunk</name></member>
+    <member refid="classdemo_1_1Utility_1cancelJob" kind="function"><name>cancelJob</name></member>
     <member refid="classdemo_1_1Utility_1secret" kind="variable"><name>secret</name></member>
     <member refid="classdemo_1_1Utility_1globalSecret" kind="variable"><name>globalSecret</name></member>
   </compound>

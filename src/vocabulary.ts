@@ -32,6 +32,7 @@ export const SECTION_LABELS: Record<string, string> = {
   'define': 'Macros',
   'func': 'Functions',
   'var': 'Variables',
+  'user-defined': 'Members',
 };
 
 /** Sections whose members have no return type worth a column of its own. */

@@ -65,6 +65,8 @@ Options:
 
 Use `--max-heading-level 3` for readers that support only three heading levels. The library option is `maxHeadingLevel: 3`. Deeper headings keep their titles at the selected level.
 
+Doxygen member groups written with `@name`, `@{` and `@}` appear under their own headings. If you set custom member filters, include `user-defined` to keep these groups.
+
 ## Grouping Modes
 
 Moxygen supports both of the common Doxygen documentation styles:

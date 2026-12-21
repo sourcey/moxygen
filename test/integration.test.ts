@@ -613,6 +613,29 @@ describe('integration', () => {
     expect(content).toContain('##### Windows\nSupported on Windows 11.');
   });
 
+  it.each(['cpp', 'java'])('keeps named member groups together in %s', async (language) => {
+    const outputDir = join(outputRoot, 'member-groups-' + language);
+    await run({
+      directory: memberKindsXmlDir,
+      output: join(outputDir, '%s.md'),
+      classes: true,
+      language,
+      quiet: true,
+    });
+
+    const markdown = read(join(outputDir, 'demo-Utility.md'));
+    const sections = markdown.split(/^## /m);
+    const uploads = sections.find((section) => section.startsWith('Upload operations\n'));
+    expect(uploads).toContain('[`sendChunk`](#sendchunk)');
+    expect(uploads).toContain('[`finishUpload`](#finishupload)');
+    expect(uploads).not.toContain('fetchChunk');
+    expect(markdown).toContain('## Download & inspect');
+    expect(markdown).toContain('## Members\n');
+    for (const name of ['sendChunk', 'finishUpload', 'fetchChunk', 'cancelJob']) {
+      expect(markdown.split('### ' + name)).toHaveLength(2);
+    }
+  });
+
   it('renders unions, static methods, and private members', async () => {
     const outputDir = join(outputRoot, 'member-kinds');
 

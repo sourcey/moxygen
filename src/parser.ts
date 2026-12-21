@@ -654,10 +654,12 @@ function extractDocLists(memberdef: Record<string, unknown>): ExtractedDocLists 
 function parseMember(
   member: Member,
   section: string,
+  sectionHeader: string | undefined,
   memberdef: Record<string, unknown>,
 ): void {
   log.verbose(`Processing member ${member.kind} ${member.name}`);
   member.section = section;
+  member.sectionHeader = sectionHeader;
 
   const docLists = extractDocLists(memberdef);
 
@@ -959,6 +961,9 @@ function parseCompound(compound: Compound, compounddef: Record<string, unknown>)
   if (compounddef.sectiondef) {
     for (const section of compounddef.sectiondef as Array<Record<string, unknown>>) {
       const sectionAttrs = section.$ as Record<string, string>;
+      const header = sectionAttrs.kind === 'user-defined'
+        ? textContent(section.header).replace(/\s+/g, ' ').trim() || undefined
+        : undefined;
       if (section.memberdef) {
         for (const memberdef of section.memberdef as Array<Record<string, unknown>>) {
           const memberAttrs = memberdef.$ as Record<string, string>;
@@ -971,7 +976,7 @@ function parseCompound(compound: Compound, compounddef: Record<string, unknown>)
           } else if (compound.kind === 'file') {
             root.members.push(member);
           }
-          parseMember(member, sectionAttrs.kind, memberdef);
+          parseMember(member, sectionAttrs.kind, header, memberdef);
         }
       }
     }

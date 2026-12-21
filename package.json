@@ -1,6 +1,6 @@
 {
   "name": "moxygen",
-  "version": "2.2.3",
+  "version": "2.2.4",
   "description": "Doxygen XML to Markdown converter",
   "type": "module",
   "main": "dist/index.js",

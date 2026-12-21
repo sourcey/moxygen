@@ -2,6 +2,14 @@
 
 Notable changes per release. Older history is in the git log.
 
+## 2.2.4 - 2026-12-21
+
+### Fixed
+
+- Escape pipes in member detail tables so a description cannot create a new column.
+- Use `--max-heading-level 3` or `maxHeadingLevel: 3` to keep headings within a reader’s supported range. The default remains six.
+- Update the template and documentation dependencies, including Handlebars and sanitize-html.
+
 ## 2.2.3 - 2026-10-29
 
 ### Fixed

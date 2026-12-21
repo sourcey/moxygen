@@ -2,17 +2,50 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
   <compounddef id="classdemo_1_1Utility" kind="class" language="C++" prot="public">
     <compoundname>demo::Utility</compoundname>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classdemo_1_1Utility_1Mode" prot="public" static="no" strong="yes">
+        <name>Mode</name>
+        <qualifiedname>demo::Utility::Mode</qualifiedname>
+        <enumvalue id="classdemo_1_1Utility_1Mode1aReadWrite" prot="public">
+          <name>ReadWrite</name>
+          <initializer>= 3</initializer>
+          <briefdescription><para>Use <computeroutput>READ | WRITE</computeroutput> together.</para></briefdescription>
+        </enumvalue>
+        <location file="src/member_kinds.h" line="7" column="8"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="public-static-func">
       <memberdef kind="function" id="classdemo_1_1Utility_1create" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Utility</type>
         <definition>Utility demo::Utility::create</definition>
-        <argsstring>()</argsstring>
+        <argsstring>(int flags)</argsstring>
         <name>create</name>
         <qualifiedname>demo::Utility::create</qualifiedname>
+        <param><type>int</type><declname>flags</declname></param>
         <briefdescription>
           <para>Creates a utility instance.</para>
         </briefdescription>
         <detaileddescription>
+          <para>
+            <parameterlist kind="param">
+              <parameteritem>
+                <parameternamelist><parametername>flags</parametername></parameternamelist>
+                <parameterdescription><para>Use READ | WRITE to enable both.</para></parameterdescription>
+              </parameteritem>
+            </parameterlist>
+            <parameterlist kind="retval">
+              <parameteritem>
+                <parameternamelist><parametername>Combined</parametername></parameternamelist>
+                <parameterdescription><para>Returns <computeroutput>READ | WRITE</computeroutput> when both are set.</para></parameterdescription>
+              </parameteritem>
+            </parameterlist>
+            <parameterlist kind="exception">
+              <parameteritem>
+                <parameternamelist><parametername>InvalidFlags</parametername></parameternamelist>
+                <parameterdescription><para>Thrown for READ | WRITE if the combination is unsupported.</para></parameterdescription>
+              </parameteritem>
+            </parameterlist>
+          </para>
         </detaileddescription>
         <location file="src/member_kinds.h" line="8" column="18"/>
       </memberdef>

@@ -60,7 +60,7 @@
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-{{#each (documentedParams params)}}| `{{name}}` | {{typeCell type}} | {{description}} |
+{{#each (documentedParams params)}}| `{{name}}` | {{typeCell type}} | {{cell description}} |
 {{/each}}
 {{/if}}
 
@@ -69,7 +69,7 @@
 
 | Value | Description |
 |-------|-------------|
-{{#each returnValues}}| `{{name}}` | {{description}} |
+{{#each returnValues}}| `{{name}}` | {{cell description}} |
 {{/each}}
 {{/if}}
 
@@ -78,13 +78,13 @@
 
 | Exception | Description |
 |-----------|-------------|
-{{#each exceptions}}| `{{name}}` | {{description}} |
+{{#each exceptions}}| `{{name}}` | {{cell description}} |
 {{/each}}
 {{/if}}
 
 {{#if enumvalue}}
 | Value | Description |
 |-------|-------------|
-{{#each enumvalue}}| `{{name}}` | {{summary}} |
+{{#each enumvalue}}| `{{name}}` | {{cell summary}} |
 {{/each}}
 {{/if}}

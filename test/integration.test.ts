@@ -610,7 +610,7 @@ describe('integration', () => {
     const utility = read(join(outputDir, 'demo-Utility.md'));
     expect(utility).toContain('## Public Static Methods');
     expect(utility).toContain('| `Utility` | [`create`](#create) `static` | Creates a utility instance. |');
-    expect(utility).toContain('static Utility create()');
+    expect(utility).toContain('static Utility create(int flags)');
     expect(utility).toContain('## Public Methods');
     expect(utility).toContain('| `auto` | [`modern`](#modern) `virtual` `const` `inline` `nodiscard` `constexpr` `&` `noexcept(noexcept(std::declval<T>()))` `-> int` `requires std::integral<T>` | Modern qualified member. |');
     expect(utility).toContain('template<typename T> [[nodiscard]] constexpr virtual inline auto modern() const & noexcept(noexcept(std::declval<T>())) -> int requires std::integral<T>');
@@ -626,6 +626,27 @@ describe('integration', () => {
     expect(union).toContain('Union value representation.');
     expect(union).toContain('## Public Attributes');
     expect(union).toContain('Integer representation.');
+  });
+
+  it.each(['cpp', 'java'] as const)('keeps pipes inside %s member detail cells', async (language) => {
+    const outputDir = join(outputRoot, language + '-member-detail-pipes');
+
+    await run({
+      directory: memberKindsXmlDir,
+      output: join(outputDir, '%s.md'),
+      classes: true,
+      language,
+      flavour: 'github',
+      quiet: true,
+    });
+
+    const utility = read(join(outputDir, 'demo-Utility.md'));
+    expect(utility.split('\n')).toEqual(expect.arrayContaining([
+      '| `flags` | `int` | Use READ \\| WRITE to enable both. |',
+      '| `Combined` | Returns `READ \\| WRITE` when both are set. |',
+      '| `InvalidFlags` | Thrown for READ \\| WRITE if the combination is unsupported. |',
+      '| `ReadWrite` | Use `READ \\| WRITE` together. |',
+    ]));
   });
 
   it('renders admonitions as GitHub alerts when that flavour is chosen', async () => {

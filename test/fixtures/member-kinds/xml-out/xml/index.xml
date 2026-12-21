@@ -1,6 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
 <doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.9.8" xml:lang="en-US">
   <compound refid="classdemo_1_1Utility" kind="class"><name>demo::Utility</name>
+    <member refid="classdemo_1_1Utility_1Mode" kind="enum"><name>Mode</name></member>
+    <member refid="classdemo_1_1Utility_1Mode1aReadWrite" kind="enumvalue"><name>ReadWrite</name></member>
     <member refid="classdemo_1_1Utility_1create" kind="function"><name>create</name></member>
     <member refid="classdemo_1_1Utility_1modern" kind="function"><name>modern</name></member>
     <member refid="classdemo_1_1Utility_1hidden" kind="function"><name>hidden</name></member>

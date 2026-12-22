@@ -152,6 +152,20 @@ describe('helpers', () => {
       expect(resolved).toContain('[PacketStream](base.md#packetstream)');
     });
 
+    it('applies link settings to grouped references without changing same-file anchors', () => {
+      const from = makeGroupedCompound(null, 'group__from', 'from', 'group', 'from');
+      const to = makeGroupedCompound(null, 'group__to', 'to', 'group', 'to');
+      const content = '[From]({#ref group__from #}) and [To]({#ref group__to #})';
+      const resolved = resolveRefs(
+        content,
+        from,
+        { [from.refid]: from, [to.refid]: to },
+        { ...makeOptions('/tmp/docs/%s.md'), linkPrefix: '/guide/', linkSuffix: '/' },
+        buildCleanAnchorMap([from, to]),
+      );
+      expect(resolved).toBe('[From](#from) and [To](/guide/to/#to)');
+    });
+
     it('keeps same-file anchors for grouped markdown mirrors', () => {
       const webrtcGroup = makeGroupedCompound(null, 'group__webrtc', 'webrtc', 'group', 'webrtc');
       const mediaBridge = makeGroupedCompound(

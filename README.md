@@ -43,6 +43,10 @@ moxygen [options] <doxygen XML directory>
 Options:
   -V, --version          output the version number
   -o, --output <file>    output file, must contain "%s" when using groups or classes
+      --link-prefix <prefix>
+                           prefix generated cross-page links with a URL or path
+      --link-suffix <suffix>
+                           replace generated cross-page link file extensions
   -g, --groups           output doxygen groups into separate files
   -c, --classes          output doxygen classes into separate files
   -p, --pages            output doxygen pages into separate files
@@ -115,6 +119,20 @@ Per-class files:
 ```
 moxygen --classes --output api-%s.md /path/to/doxygen/xml
 ```
+
+When a site serves the generated Markdown under a different URL or converts it
+to another extension, use `--link-prefix` and `--link-suffix`. They affect
+links between generated pages. Output file names stay the same and links within
+a page still use just the anchor.
+
+```bash
+moxygen --classes --output docs/api-%s.md \
+  --link-prefix /reference/ --link-suffix .html /path/to/doxygen/xml
+```
+
+The file `docs/api-Widget.md` is linked as `/reference/api-Widget.html#widget`.
+Use `--link-suffix=""` to drop the extension for sites that serve clean URLs.
+The prefix can also be an absolute URL such as `https://example.org/reference/`.
 
 Per-class output writes class files plus `api.md` for root-level globals and the class/namespace index, unless `--noindex` is set.
 

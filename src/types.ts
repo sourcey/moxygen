@@ -36,6 +36,10 @@ export interface MoxygenOptions {
   titleSeparator: string;
   sourceRoot?: string;
   sourceUrl?: SourceUrlResolver;
+  /** Prefix added to generated cross-page links, such as `/api/` or a site URL. */
+  linkPrefix?: string;
+  /** Replaces the generated file extension in cross-page links, such as `.html`. */
+  linkSuffix?: string;
   logfile?: string | boolean;
   quiet: boolean;
   frontmatter: boolean;

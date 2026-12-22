@@ -171,6 +171,30 @@ describe('integration', () => {
     expect(classContent).toContain('Returns a stable value.');
   });
 
+  it.each([
+    { linkPrefix: '/reference/', linkSuffix: '.html', prefix: '/reference/', suffix: '.html' },
+    { linkPrefix: 'https://example.org/docs', prefix: 'https://example.org/docs/', suffix: '.md' },
+    { linkSuffix: '', prefix: '', suffix: '' },
+  ])('links across pages with prefix "$prefix" and suffix "$suffix"', async ({ prefix, suffix, ...options }) => {
+    const outputDir = join(outputRoot, 'class-link-options');
+    await run({
+      directory: exampleXmlDir,
+      output: join(outputDir, '%s.md'),
+      classes: true,
+      anchors: true,
+      quiet: true,
+      ...options,
+    });
+
+    const index = read(join(outputDir, 'api.md'));
+    const namespace = read(join(outputDir, 'transport.md'));
+    const bicycle = read(join(outputDir, 'transport-Bicycle.md'));
+    expect(index).toContain(`(${prefix}transport${suffix}#transport)`);
+    expect(namespace).toContain(`(${prefix}transport-Bicycle${suffix}#bicycle)`);
+    expect(bicycle).toContain(`(${prefix}transport-RacingBike${suffix}#pedalharder-1)`);
+    expect(bicycle).toContain('[`PedalHarder`](#pedalharder)');
+  });
+
   it('links a grouped overview to each namespace where it is drawn', async () => {
     const outputDir = join(outputRoot, 'file-grouped-links');
 

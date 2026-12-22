@@ -1,5 +1,5 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { dirname, format as formatPath, relative } from 'node:path';
+import { dirname, extname, format as formatPath, relative } from 'node:path';
 import { format as utilFormat } from 'node:util';
 import { log } from './logger.js';
 import type { Compound, Member, MoxygenOptions, References } from './types.js';
@@ -169,7 +169,7 @@ export function resolveRefs(
   pagePathMap?: PagePathMap,
   links?: PageLinks,
 ): string {
-  if (links) return resolveDrawnRefs(content, links);
+  if (links) return resolveDrawnRefs(content, links, options);
 
   function anchor(refid: string): string {
     return anchorMap?.get(refid) ?? refid;
@@ -193,34 +193,11 @@ export function resolveRefs(
     return compoundPath(dest, options);
   }
 
-  function hrefTo(dest: Compound, refid: string): string {
-    const targetPath = outputPath(dest);
+  function hrefTo(targetPath: string, refid: string): string {
     const currentPath = outputPath(compound);
-    if (targetPath === currentPath) {
-      return `#${anchor(refid)}`;
-    }
-    if (slugMap) {
-      return `${targetPath}#${anchor(refid)}`;
-    }
-
-    const relPath = relative(dirname(currentPath), targetPath).replace(/\\/g, '/');
-    return `${relPath || targetPath}#${anchor(refid)}`;
-  }
-
-  function mappedHref(refid: string): string | undefined {
-    const targetPath = pagePathMap?.get(refid);
-    if (!targetPath) return undefined;
-
-    const currentPath = outputPath(compound);
-    if (targetPath === currentPath) {
-      return `#${anchor(refid)}`;
-    }
-    if (slugMap) {
-      return `${targetPath}#${anchor(refid)}`;
-    }
-
-    const relPath = relative(dirname(currentPath), targetPath).replace(/\\/g, '/');
-    return `${relPath || targetPath}#${anchor(refid)}`;
+    if (targetPath === currentPath) return `#${anchor(refid)}`;
+    const path = slugMap ? targetPath : relative(dirname(currentPath), targetPath).replace(/\\/g, '/');
+    return `${linkPath(path || targetPath, options)}#${anchor(refid)}`;
   }
 
   return content.replace(/\{#ref ([^ ]+) #\}/g, (_, refid: string) => {
@@ -230,32 +207,38 @@ export function resolveRefs(
     const page = findParent(ref, ['page']);
 
     if (page) {
-      return hrefTo(page, refid);
+      return hrefTo(outputPath(page), refid);
     }
 
-    const directHref = mappedHref(refid);
-    if (directHref) {
-      return directHref;
-    }
+    const mapped = pagePathMap?.get(refid);
+    if (mapped) return hrefTo(mapped, refid);
 
     if (options.groups || slugMap) {
       const dest = findParent(ref, ['class', 'struct', 'interface', 'enum', 'group', 'namespace']);
       if (!dest) return `#${anchor(refid)}`;
-      return hrefTo(dest, refid);
+      return hrefTo(outputPath(dest), refid);
     }
 
     if (options.classes) {
       const dest = findParent(ref, ['namespace', 'class', 'struct']);
       if (!dest) return `#${anchor(refid)}`;
-      return hrefTo(dest, refid);
+      return hrefTo(outputPath(dest), refid);
     }
 
     if (compound.kind === 'page') {
-      return hrefTo(compound.parent as Compound, refid);
+      return hrefTo(outputPath(compound.parent as Compound), refid);
     }
 
     return `#${anchor(refid)}`;
   });
+}
+
+// Only transform the cross-page URL. Output paths and local fragments stay intact.
+function linkPath(path: string, { linkPrefix, linkSuffix }: MoxygenOptions): string {
+  if (linkSuffix !== undefined) {
+    path = path.slice(0, path.length - extname(path).length) + linkSuffix;
+  }
+  return linkPrefix ? `${linkPrefix.replace(/\/$/, '')}/${path}` : path;
 }
 
 /**
@@ -263,12 +246,13 @@ export function resolveRefs(
  * target no page draws (a private member, an undocumented symbol) has nowhere
  * to land, so its link reads as its text.
  */
-function resolveDrawnRefs(content: string, links: PageLinks): string {
+function resolveDrawnRefs(content: string, links: PageLinks, options: MoxygenOptions): string {
   const href = (refid: string): string | undefined => {
     const target = links.targets.get(refid);
     if (!target) return undefined;
     if (target.path === links.path) return `#${target.anchor}`;
-    return `${relative(dirname(links.path), target.path).replace(/\\/g, '/')}#${target.anchor}`;
+    const path = relative(dirname(links.path), target.path).replace(/\\/g, '/');
+    return `${linkPath(path, options)}#${target.anchor}`;
   };
   let out = '';
   let done = 0;
